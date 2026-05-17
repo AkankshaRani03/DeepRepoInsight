@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepRepoInsight</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- Header -->
+        <h1>DeepRepoInsight</h1>
+        <p class="subtitle">Repository Intelligence &amp; Risk Analysis Platform</p>
+
+        <!-- Input -->
+        <div class="analyze-box">
+            <input type="text" id="repoUrl" placeholder="https://github.com/user/repo"
+                onkeydown="if(event.key==='Enter') analyzeRepo()">
+            <button onclick="analyzeRepo()">Analyze Repository</button>
+        </div>
+
+        <!-- Loader -->
+        <div id="loader" class="hidden">
+            🔍 Cloning &amp; analysing repository… this may take a minute.
+        </div>
+
+        <!-- Results -->
+        <div id="results" class="hidden">
+
+            <h2 style="margin-bottom:16px">Analysis Results</h2>
+
+            <!-- Risk summary -->
+            <div id="riskBox"></div>
+
+            <!-- Code metrics grid -->
+            <h3 class="section-title">Code Metrics</h3>
+            <div id="metricsBox"></div>
+
+            <!-- Charts -->
+            <h3 class="section-title">Visualisations</h3>
+            <div class="chart-section">
+                <div class="chart-card">
+                    <h4>Code Structure</h4>
+                    <canvas id="structureChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h4>Documentation Coverage</h4>
+                    <canvas id="docChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Hot files -->
+            <h3 class="section-title">High-Churn Files (Git History)</h3>
+            <div id="hotFilesBox" class="card"></div>
+
+            <!-- Dependency graph -->
+            <h3 class="section-title">Dependency Graph</h3>
+            <div id="graphContainer" class="card">
+                <!-- D3 SVG rendered here by app.js -->
+            </div>
+
+            <!-- Download -->
+            <button id="downloadBtn" class="hidden download-btn">
+                📄 Download Full PDF Report
+            </button>
+
+        </div>
+    </div>
+
+    <!-- Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+
+</html>

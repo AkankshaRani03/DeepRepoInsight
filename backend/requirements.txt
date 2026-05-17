@@ -1,0 +1,24 @@
+# =============================================
+# DeepRepoInsight - Requirements
+# =============================================
+
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+jinja2>=3.1.0
+
+# Repository & Git
+gitpython>=3.1.0
+pydriller>=2.0.0
+
+# Environment & Config
+python-dotenv>=1.0.0
+
+# PDF Report Generation
+reportlab>=4.2.0
+
+# Optional but recommended
+requests>=2.32.0
+
+# For future extensions (uncomment if needed)
+# networkx>=3.0        # For cycle detection
+# python-multipart     # If you add file upload later
